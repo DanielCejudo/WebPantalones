@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" width="800" height="1000" role="img" aria-label="Silueta técnica del corte Relaxed">
+<defs>
+  <pattern id="tw-550-relaxed-STW-s" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(-32)">
+    <rect width="7" height="7" fill="#3F5E8C"/>
+    <rect width="2.9" height="7" fill="#6981a5" opacity="0.45"/>
+    <rect x="5.3" width="0.8" height="7" fill="#273a57" opacity="0.35"/>
+  </pattern>
+  <filter id="grain-550-relaxed-STW-s" x="0" y="0" width="100%" height="100%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="7" result="n"/>
+    <feColorMatrix in="n" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.55 0"/>
+  </filter>
+  <filter id="soft-550-relaxed-STW-s"><feGaussianBlur stdDeviation="18"/></filter>
+  <filter id="shadow-550-relaxed-STW-s" x="-20%" y="-10%" width="140%" height="130%">
+    <feDropShadow dx="0" dy="18" stdDeviation="16" flood-color="#111622" flood-opacity="0.18"/>
+  </filter>
+  <linearGradient id="side-550-relaxed-STW-s" x1="0" x2="1">
+    <stop offset="0" stop-color="#000" stop-opacity="0.28"/>
+    <stop offset="0.18" stop-color="#000" stop-opacity="0"/>
+    <stop offset="0.82" stop-color="#000" stop-opacity="0"/>
+    <stop offset="1" stop-color="#000" stop-opacity="0.28"/>
+  </linearGradient>
+  <pattern id="grid-550-relaxed-STW-s" width="40" height="40" patternUnits="userSpaceOnUse">
+    <path d="M40 0H0V40" fill="none" stroke="#111622" stroke-opacity="0.06" stroke-width="1"/>
+  </pattern>
+</defs>
+<rect width="800" height="1000" fill="#F6F4EF"/>
+<rect width="800" height="1000" fill="url(#grid-550-relaxed-STW-s)"/>
+<rect x="24" y="24" width="752" height="952" fill="none" stroke="#111622" stroke-opacity="0.14"/>
+<text x="44" y="62" font-family="'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="15" letter-spacing="2" fill="#111622" opacity="0.7">FICHA TÉCNICA · SILUETA</text>
+<text x="756" y="62" text-anchor="end" font-family="'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="15" letter-spacing="2" fill="#C8102E">DEMO</text>
+<path d="M244.0,110.0 C242.9,139.0 242.4,213.1 238.0,268.1 C233.6,323.1 221.3,349.2 220.0,410.0 C218.7,470.8 227.5,504.7 231.0,600.0 C234.5,695.3 237.5,869.5 239.0,930.0 L381.0,930.0 C381.0,869.5 378.6,693.9 381.0,600.0 C383.4,506.1 391.6,451.4 394.0,418.0 Q400,396 406.0,418.0 C408.4,451.4 416.6,506.1 419.0,600.0 C421.4,693.9 419.0,869.5 419.0,930.0 L561.0,930.0 C562.5,869.5 565.5,695.3 569.0,600.0 C572.5,504.7 581.3,470.8 580.0,410.0 C578.7,349.2 566.4,323.1 562.0,268.1 C557.6,213.1 557.1,139.0 556.0,110.0 Z" fill="#3F5E8C" fill-opacity="0.12" stroke="#111622" stroke-width="3" stroke-linejoin="round"/>
+    <rect x="244" y="110" width="312" height="42" fill="none" stroke="#111622" stroke-width="3"/>
+    <path d="M394.0,418.0 C391.6,451.4 383.4,506.1 381.0,600.0 C378.6,693.9 381.0,869.5 381.0,930.0" fill="none" stroke="#111622" stroke-width="1" stroke-dasharray="4 6"/>
+    <path d="M406.0,418.0 C408.4,451.4 416.6,506.1 419.0,600.0 C421.4,693.9 419.0,869.5 419.0,930.0" fill="none" stroke="#111622" stroke-width="1" stroke-dasharray="4 6"/>
+<g stroke="#C8102E" stroke-width="1.5" fill="#C8102E">
+  <line x1="244" y1="80" x2="556" y2="80"/>
+  <circle cx="244" cy="80" r="3.5"/><circle cx="556" cy="80" r="3.5"/>
+  </g><text x="400" y="68" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="15" fill="#111622" letter-spacing="1">CINTURA 76 CM</text><g stroke="#C8102E" stroke-width="1.5" fill="#C8102E">
+  <line x1="626" y1="110" x2="626" y2="410"/>
+  <circle cx="626" cy="110" r="3.5"/><circle cx="626" cy="410" r="3.5"/>
+  </g><text x="638" y="265" text-anchor="start" font-family="'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="15" fill="#111622" letter-spacing="1">TIRO 52</text><g stroke="#C8102E" stroke-width="1.5" fill="#C8102E">
+  <line x1="220" y1="428" x2="394" y2="428"/>
+  <circle cx="220" cy="428" r="3.5"/><circle cx="394" cy="428" r="3.5"/>
+  </g><text x="307" y="458" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="15" fill="#111622" letter-spacing="1">MUSLO 45</text><g stroke="#C8102E" stroke-width="1.5" fill="#C8102E">
+  <line x1="231" y1="600" x2="381" y2="600"/>
+  <circle cx="231" cy="600" r="3.5"/><circle cx="381" cy="600" r="3.5"/>
+  </g><text x="306" y="586" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="15" fill="#111622" letter-spacing="1">RODILLA 38</text><g stroke="#C8102E" stroke-width="1.5" fill="#C8102E">
+  <line x1="239" y1="954" x2="381" y2="954"/>
+  <circle cx="239" cy="954" r="3.5"/><circle cx="381" cy="954" r="3.5"/>
+  </g><text x="310" y="980" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="15" fill="#111622" letter-spacing="1">BAJO 45</text>
+<text x="44" y="948" font-family="Impact, 'Haettenschweiler', 'Arial Narrow Bold', 'Oswald', sans-serif" font-size="40" fill="#111622" letter-spacing="1">RELAXED</text>
+<text x="756" y="948" text-anchor="end" font-family="'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="15" fill="#A8642A">MEDIDAS APROX. · CM</text>
+</svg>

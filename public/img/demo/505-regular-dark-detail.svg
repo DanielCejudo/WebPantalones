@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" width="800" height="1000" role="img" aria-label="Detalle de tejido y etiqueta, Dark Stonewash">
+<defs>
+  <pattern id="tw-505-regular-DKS-d" width="22" height="22" patternUnits="userSpaceOnUse" patternTransform="rotate(-32)">
+    <rect width="22" height="22" fill="#26375C"/>
+    <rect width="9.2" height="22" fill="#566380" opacity="0.45"/>
+    <rect x="16.5" width="2.6" height="22" fill="#182239" opacity="0.35"/>
+  </pattern>
+  <filter id="grain-505-regular-DKS-d" x="0" y="0" width="100%" height="100%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="7" result="n"/>
+    <feColorMatrix in="n" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.55 0"/>
+  </filter>
+  <filter id="soft-505-regular-DKS-d"><feGaussianBlur stdDeviation="18"/></filter>
+  <filter id="shadow-505-regular-DKS-d" x="-20%" y="-10%" width="140%" height="130%">
+    <feDropShadow dx="0" dy="18" stdDeviation="16" flood-color="#111622" flood-opacity="0.18"/>
+  </filter>
+  <linearGradient id="side-505-regular-DKS-d" x1="0" x2="1">
+    <stop offset="0" stop-color="#000" stop-opacity="0.28"/>
+    <stop offset="0.18" stop-color="#000" stop-opacity="0"/>
+    <stop offset="0.82" stop-color="#000" stop-opacity="0"/>
+    <stop offset="1" stop-color="#000" stop-opacity="0.28"/>
+  </linearGradient>
+  <pattern id="grid-505-regular-DKS-d" width="40" height="40" patternUnits="userSpaceOnUse">
+    <path d="M40 0H0V40" fill="none" stroke="#111622" stroke-opacity="0.06" stroke-width="1"/>
+  </pattern>
+</defs>
+<rect width="800" height="1000" fill="url(#tw-505-regular-DKS-d)"/>
+<rect width="800" height="1000" filter="url(#grain-505-regular-DKS-d)" opacity="0.14"/>
+<ellipse cx="560" cy="300" rx="300" ry="240" fill="#fff" opacity="0.13716352941176468" filter="url(#soft-505-regular-DKS-d)"/>
+<path d="M0,170 H800" stroke="#182239" stroke-width="4"/>
+<path d="M0,150 H800" fill="none" stroke="#C9944E" stroke-width="5" stroke-dasharray="16 11" stroke-linecap="round"/>
+<path d="M0,190 H800" fill="none" stroke="#C9944E" stroke-width="5" stroke-dasharray="16 11" stroke-linecap="round"/>
+<path d="M120,320 V900 L360,970 L600,900 V320" fill="none" stroke="#182239" stroke-width="5" opacity="0.8"/>
+<path d="M142,320 V882 L360,946 L578,882 V320" fill="none" stroke="#C9944E" stroke-width="5" stroke-dasharray="16 11" stroke-linecap="round"/>
+<path d="M120,330 V1000" stroke="#182239" stroke-width="2" opacity="0.3"/>
+<rect x="592" y="372" width="28" height="70" fill="#C8102E"/>
+<text x="606" y="410" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="12" font-weight="700" fill="#fff" transform="rotate(90 606 407)">DEMO</text>
+<circle cx="120" cy="330" r="17" fill="#A8642A" stroke="#6e3e14" stroke-width="3"/><circle cx="120" cy="330" r="8" fill="none" stroke="#efbf86" stroke-width="2"/><circle cx="600" cy="330" r="17" fill="#A8642A" stroke="#6e3e14" stroke-width="3"/><circle cx="600" cy="330" r="8" fill="none" stroke="#efbf86" stroke-width="2"/>
+<g transform="translate(184 404) rotate(-2)">
+  <rect width="356" height="226" rx="6" fill="#B98A5A"/>
+  <rect width="356" height="226" rx="6" filter="url(#grain-505-regular-DKS-d)" opacity="0.35"/>
+  <rect x="12" y="12" width="332" height="202" rx="3" fill="none" stroke="#7a4f25" stroke-width="2" stroke-dasharray="5 5"/>
+  <text x="178" y="64" text-anchor="middle" font-family="Impact, 'Haettenschweiler', 'Arial Narrow Bold', 'Oswald', sans-serif" font-size="44" fill="#3a2410" letter-spacing="2">505™</text>
+  <text x="178" y="98" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="15" fill="#3a2410" letter-spacing="3">MUESTRA · DEMO</text>
+  <line x1="40" y1="116" x2="316" y2="116" stroke="#7a4f25" stroke-width="1.5"/>
+  <text x="44" y="146" font-family="'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="16" fill="#3a2410">W ____  L ____</text>
+  <text x="312" y="146" text-anchor="end" font-family="'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="16" fill="#3a2410">12 OZ</text>
+  <text x="44" y="178" font-family="'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="13" fill="#3a2410">99 % ALGODÓN, 1 % ELASTANO</text>
+  <text x="44" y="200" font-family="'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="12" fill="#5b3a1a">DEMO-505-DKS</text>
+</g>
+<g transform="translate(560 740)">
+  <circle r="120" fill="#F6F4EF" opacity="0.94"/>
+  <circle r="104" fill="url(#tw-505-regular-DKS-d)" transform="scale(1.6)" opacity="0.95"/>
+  <circle r="120" fill="none" stroke="#111622" stroke-width="2"/>
+  <text y="-132" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="14" fill="#F6F4EF" letter-spacing="2">SARGA 3×1 · ×6</text>
+</g>
+<rect x="24" y="24" width="752" height="952" fill="none" stroke="#F6F4EF" stroke-opacity="0.25"/>
+<text x="44" y="62" font-family="'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="15" letter-spacing="2" fill="#F6F4EF" opacity="0.85">DETALLE · TEJIDO Y ETIQUETA</text>
+<text x="44" y="958" font-family="'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="15" letter-spacing="1.5" fill="#F6F4EF" opacity="0.85">12 OZ — DARK STONEWASH</text>
+</svg>

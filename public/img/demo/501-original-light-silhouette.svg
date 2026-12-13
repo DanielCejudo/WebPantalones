@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" width="800" height="1000" role="img" aria-label="Silueta técnica del corte Recto clásico">
+<defs>
+  <pattern id="tw-501-original-LTV-s" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(-32)">
+    <rect width="7" height="7" fill="#7D9BC2"/>
+    <rect width="2.9" height="7" fill="#9ab1cf" opacity="0.45"/>
+    <rect x="5.3" width="0.8" height="7" fill="#4e6078" opacity="0.35"/>
+  </pattern>
+  <filter id="grain-501-original-LTV-s" x="0" y="0" width="100%" height="100%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="7" result="n"/>
+    <feColorMatrix in="n" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.55 0"/>
+  </filter>
+  <filter id="soft-501-original-LTV-s"><feGaussianBlur stdDeviation="18"/></filter>
+  <filter id="shadow-501-original-LTV-s" x="-20%" y="-10%" width="140%" height="130%">
+    <feDropShadow dx="0" dy="18" stdDeviation="16" flood-color="#111622" flood-opacity="0.18"/>
+  </filter>
+  <linearGradient id="side-501-original-LTV-s" x1="0" x2="1">
+    <stop offset="0" stop-color="#000" stop-opacity="0.28"/>
+    <stop offset="0.18" stop-color="#000" stop-opacity="0"/>
+    <stop offset="0.82" stop-color="#000" stop-opacity="0"/>
+    <stop offset="1" stop-color="#000" stop-opacity="0.28"/>
+  </linearGradient>
+  <pattern id="grid-501-original-LTV-s" width="40" height="40" patternUnits="userSpaceOnUse">
+    <path d="M40 0H0V40" fill="none" stroke="#111622" stroke-opacity="0.06" stroke-width="1"/>
+  </pattern>
+</defs>
+<rect width="800" height="1000" fill="#F6F4EF"/>
+<rect width="800" height="1000" fill="url(#grid-501-original-LTV-s)"/>
+<rect x="24" y="24" width="752" height="952" fill="none" stroke="#111622" stroke-opacity="0.14"/>
+<text x="44" y="62" font-family="'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="15" letter-spacing="2" fill="#111622" opacity="0.7">FICHA TÉCNICA · SILUETA</text>
+<text x="756" y="62" text-anchor="end" font-family="'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="15" letter-spacing="2" fill="#C8102E">DEMO</text>
+<path d="M250.0,110.0 C248.9,137.3 246.6,207.8 244.0,259.1 C241.4,310.4 235.3,327.5 236.0,390.0 C236.7,452.5 244.7,501.0 248.0,600.0 C251.3,699.0 252.9,869.5 254.0,930.0 L382.0,930.0 C381.6,869.5 377.8,697.5 380.0,600.0 C382.2,502.5 391.4,435.0 394.0,398.0 Q400,376 406.0,398.0 C408.6,435.0 417.8,502.5 420.0,600.0 C422.2,697.5 418.4,869.5 418.0,930.0 L546.0,930.0 C547.1,869.5 548.7,699.0 552.0,600.0 C555.3,501.0 563.3,452.5 564.0,390.0 C564.7,327.5 558.6,310.4 556.0,259.1 C553.4,207.8 551.1,137.3 550.0,110.0 Z" fill="#7D9BC2" fill-opacity="0.12" stroke="#111622" stroke-width="3" stroke-linejoin="round"/>
+    <rect x="250" y="110" width="300" height="42" fill="none" stroke="#111622" stroke-width="3"/>
+    <path d="M394.0,398.0 C391.4,435.0 382.2,502.5 380.0,600.0 C377.8,697.5 381.6,869.5 382.0,930.0" fill="none" stroke="#111622" stroke-width="1" stroke-dasharray="4 6"/>
+    <path d="M406.0,398.0 C408.6,435.0 417.8,502.5 420.0,600.0 C422.2,697.5 418.4,869.5 418.0,930.0" fill="none" stroke="#111622" stroke-width="1" stroke-dasharray="4 6"/>
+<g stroke="#C8102E" stroke-width="1.5" fill="#C8102E">
+  <line x1="250" y1="80" x2="550" y2="80"/>
+  <circle cx="250" cy="80" r="3.5"/><circle cx="550" cy="80" r="3.5"/>
+  </g><text x="400" y="68" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="15" fill="#111622" letter-spacing="1">CINTURA 73 CM</text><g stroke="#C8102E" stroke-width="1.5" fill="#C8102E">
+  <line x1="620" y1="110" x2="620" y2="390"/>
+  <circle cx="620" cy="110" r="3.5"/><circle cx="620" cy="390" r="3.5"/>
+  </g><text x="632" y="255" text-anchor="start" font-family="'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="15" fill="#111622" letter-spacing="1">TIRO 46</text><g stroke="#C8102E" stroke-width="1.5" fill="#C8102E">
+  <line x1="236" y1="408" x2="394" y2="408"/>
+  <circle cx="236" cy="408" r="3.5"/><circle cx="394" cy="408" r="3.5"/>
+  </g><text x="315" y="438" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="15" fill="#111622" letter-spacing="1">MUSLO 41</text><g stroke="#C8102E" stroke-width="1.5" fill="#C8102E">
+  <line x1="248" y1="600" x2="380" y2="600"/>
+  <circle cx="248" cy="600" r="3.5"/><circle cx="380" cy="600" r="3.5"/>
+  </g><text x="314" y="586" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="15" fill="#111622" letter-spacing="1">RODILLA 34</text><g stroke="#C8102E" stroke-width="1.5" fill="#C8102E">
+  <line x1="254" y1="954" x2="382" y2="954"/>
+  <circle cx="254" cy="954" r="3.5"/><circle cx="382" cy="954" r="3.5"/>
+  </g><text x="318" y="980" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="15" fill="#111622" letter-spacing="1">BAJO 41</text>
+<text x="44" y="948" font-family="Impact, 'Haettenschweiler', 'Arial Narrow Bold', 'Oswald', sans-serif" font-size="40" fill="#111622" letter-spacing="1">RECTO CLÁSICO</text>
+<text x="756" y="948" text-anchor="end" font-family="'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="15" fill="#A8642A">MEDIDAS APROX. · CM</text>
+</svg>

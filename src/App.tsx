@@ -1,122 +1,111 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import './App.css'
+import { AnimatePresence, MotionConfig, motion } from 'motion/react'
+import { useCallback, useEffect, useState } from 'react'
+import { products } from './config/catalog.ts'
+import { modeLabels, pickupLabels, store } from './config/store.ts'
+import {
+  buildOrderMessage,
+  buildSingleItemMessage,
+  buildSpecialRequestMessage,
+  buildWhatsAppUrl,
+  findProduct,
+} from './domain/index.ts'
+import type { CatalogFilters, CategoryId, CheckoutData, ResolvedLine, SpecialRequest } from './domain/index.ts'
+import { useOrder } from './hooks/useOrder.ts'
+import { Catalog } from './components/Catalog.tsx'
+import { Featured } from './components/Featured.tsx'
+import { FitGuide } from './components/FitGuide.tsx'
+import { Header } from './components/Header.tsx'
+import { Hero } from './components/Hero.tsx'
+import { Footer, InfoSection } from './components/InfoSection.tsx'
+import { MessagePreview } from './components/MessagePreview.tsx'
+import { OrderDrawer } from './components/OrderDrawer.tsx'
+import { ProductModal } from './components/ProductModal.tsx'
+import { SpecialOrder } from './components/SpecialOrder.tsx'
+import './styles/app.css'
 
-function App() {
-  const [count, setCount] = useState(0)
+const messageContext = { storeName: store.name, modeLabels, pickupLabels }
+
+export default function App() {
+  const order = useOrder()
+  const [productId, setProductId] = useState<string | null>(null)
+  const [orderOpen, setOrderOpen] = useState(false)
+  const [preview, setPreview] = useState<string | null>(null)
+  const [toast, setToast] = useState<string | null>(null)
+  const [filters, setFilters] = useState<CatalogFilters>({ category: 'todos', size: null })
+
+  const product = productId ? (findProduct(products, productId) ?? null) : null
+
+  useEffect(() => {
+    if (!toast) return
+    const t = setTimeout(() => setToast(null), 3800)
+    return () => clearTimeout(t)
+  }, [toast])
+
+  /** Abre WhatsApp o, si no hay número configurado, la vista previa del mensaje. */
+  const sendMessage = useCallback((message: string) => {
+    const url = buildWhatsAppUrl(store.whatsapp, message)
+    if (!url) {
+      setPreview(message)
+      return
+    }
+    window.open(url, '_blank', 'noopener,noreferrer')
+    setToast('Abrimos WhatsApp en otra pestaña. Tu pedido sigue guardado aquí.')
+  }, [])
+
+  const handleCheckout = (checkout: CheckoutData) => {
+    sendMessage(buildOrderMessage(order.lines, checkout, messageContext))
+  }
+
+  const handleSingle = (line: ResolvedLine) => sendMessage(buildSingleItemMessage(line, messageContext))
+  const handleSpecial = (req: SpecialRequest) => sendMessage(buildSpecialRequestMessage(req, messageContext))
+
+  const handleAdd = (sku: string, qty: number) => {
+    order.add(sku, qty)
+    setToast('Prenda agregada a Tu pedido.')
+  }
+
+  const showFit = (category: CategoryId) => {
+    setFilters({ category, size: null })
+    document.getElementById('catalogo')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+  }
 
   return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.tsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
+    <MotionConfig reducedMotion="user">
+      <Header count={order.count} onOpenOrder={() => setOrderOpen(true)} />
+      <main>
+        <Hero onOpenProduct={setProductId} />
+        <FitGuide onShowFit={showFit} />
+        <Featured onOpen={setProductId} />
+        <Catalog filters={filters} onChange={setFilters} onOpen={setProductId} />
+        <SpecialOrder onSubmit={handleSpecial} />
+        <InfoSection />
+      </main>
+      <Footer />
 
-      <div className="ticks"></div>
+      <ProductModal product={product} onClose={() => setProductId(null)} onAdd={handleAdd} onOrderSingle={handleSingle} />
+      <OrderDrawer open={orderOpen} onClose={() => setOrderOpen(false)} order={order} onSubmit={handleCheckout} />
+      <MessagePreview message={preview} onClose={() => setPreview(null)} />
 
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
-
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
+      <div className="toast-region" role="status" aria-live="polite">
+        <AnimatePresence>
+          {toast && (
+            <motion.div
+              key={toast}
+              className="toast"
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: 10 }}
+            >
+              {toast}
+              {toast.startsWith('Prenda') && !orderOpen && (
+                <button type="button" className="link-btn" onClick={() => setOrderOpen(true)}>
+                  Ver pedido
+                </button>
+              )}
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </div>
+    </MotionConfig>
   )
 }
-
-export default App
