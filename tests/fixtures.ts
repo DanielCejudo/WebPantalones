@@ -1,61 +1,91 @@
-import { expandVariants, wlSizes } from '../src/domain/catalog.ts'
+import { buildVariants } from '../src/domain/catalog.ts'
 import type { Product, Size } from '../src/domain/types.ts'
 import type { StorageLike } from '../src/domain/storage.ts'
 
-const img = { front: '/f.svg', detail: '/d.svg', silhouette: '/s.svg' }
+const wl = (waist: number): Size => ({ type: 'wl', waist, length: 32 })
 
-export const jeans: Product = {
+/** Modelo con precio confirmado (1499) y una talla agotada (34x32). */
+export const priced: Product = {
   id: 'test-501',
-  modelCode: '501®',
+  brand: 'Levi’s',
+  modelCode: '501',
   name: 'Original',
-  category: 'rectos',
-  kind: 'pant',
-  fit: 'straight',
-  fitLabel: 'Recto clásico',
+  category: 'caballero-l32',
+  fit: 'recto-botones',
+  fitLabel: 'Corte recto de botones',
   description: '',
-  fabric: { weightOz: 12.5, composition: '100 % algodón', rise: 'Medio' },
+  specs: [],
   fitAdvice: '',
+  cover: '/img/test/501-modelo.webp',
   isDemo: true,
-  washes: [
-    { id: 'stone', name: 'Medium Stonewash', code: 'STW', swatch: '#3F5E8C', images: img },
-    { id: 'rinse', name: 'Rinse', code: 'RIN', swatch: '#1B2440', images: img },
-  ],
-  variants: expandVariants({
-    skuPrefix: 'DEMO-501',
-    washes: [
-      { id: 'stone', code: 'STW', price: 1499 },
-      { id: 'rinse', code: 'RIN', price: 1599 },
-    ],
-    sizes: wlSizes([30, 32], [30, 32]),
-    // W30 L30 en rinse está agotado
-    isAvailable: (wash, s) => !(wash === 'rinse' && s.type === 'wl' && s.waist === 30 && s.length === 30),
+  variants: buildVariants({
+    skuPrefix: 'T-501-L32',
+    price: 1499,
+    sizes: [30, 32, 34].map((w) => ({ size: wl(w), image: `/img/test/501-${w}x32.webp` })),
+    isAvailable: (s) => !(s.type === 'wl' && s.waist === 34),
   }),
 }
 
-const alpha = (label: 'S' | 'M' | 'L'): Size => ({ type: 'alpha', label })
-
-export const jacket: Product = {
-  id: 'test-trk',
-  modelCode: 'Type III',
-  name: 'Trucker',
-  category: 'chamarras-otros',
-  kind: 'jacket',
-  fit: 'top',
-  fitLabel: 'Chamarra regular',
+/** Modelo de dama con precio pendiente (null). */
+export const pending: Product = {
+  id: 'test-721',
+  brand: 'Levi’s',
+  modelCode: '721',
+  name: 'High Rise Skinny',
+  category: 'dama',
+  fit: 'skinny-dama',
+  fitLabel: 'Corte skinny tiro alto',
   description: '',
-  fabric: { weightOz: 12, composition: '100 % algodón' },
+  specs: [],
   fitAdvice: '',
+  cover: '/img/test/721-modelo.webp',
   isDemo: true,
-  washes: [{ id: 'stone', name: 'Medium Stonewash', code: 'STW', swatch: '#3F5E8C', images: img }],
-  variants: expandVariants({
-    skuPrefix: 'DEMO-TRK',
-    washes: [{ id: 'stone', code: 'STW', price: 2199 }],
-    sizes: [alpha('S'), alpha('M'), alpha('L')],
-    isAvailable: (_w, s) => !(s.type === 'alpha' && s.label === 'L'),
+  variants: buildVariants({
+    skuPrefix: 'T-721',
+    price: null,
+    sizes: [7, 5].map((n) => ({ size: { type: 'dama', n }, image: `/img/test/721-t${n}.webp` })),
   }),
 }
 
-export const catalog = [jeans, jacket]
+/** American Eagle (precio pendiente) y un modelo solo-cintura (512). */
+export const ae: Product = {
+  ...pending,
+  id: 'test-ae',
+  brand: 'American Eagle',
+  modelCode: 'Skinny',
+  name: 'Stretch · Caballero',
+  category: 'american-eagle',
+  fit: 'skinny-ae',
+  fitLabel: 'Corte skinny stretch',
+  cover: '/img/test/ae-modelo.webp',
+  variants: buildVariants({
+    skuPrefix: 'T-AE',
+    price: null,
+    sizes: [30, 32].map((n) => ({ size: { type: 'ae', n }, image: `/img/test/ae-t${n}.webp` })),
+  }),
+}
+
+export const waistOnly: Product = {
+  ...priced,
+  id: 'test-512',
+  modelCode: '512',
+  fit: 'slim-stretch',
+  variants: buildVariants({
+    skuPrefix: 'T-512',
+    price: 1299,
+    sizes: [{ size: { type: 'waist', waist: 33 }, image: '/img/test/512-1.webp' }],
+  }),
+}
+
+export const catalog = [priced, pending, ae, waistOnly]
+
+export const SKU = {
+  p30: 'T-501-L32-3032', // 1499
+  p32: 'T-501-L32-3232', // 1499
+  p34: 'T-501-L32-3432', // agotado
+  d7: 'T-721-T7', // pendiente
+  ae30: 'T-AE-T30', // pendiente
+}
 
 export class MemoryStorage implements StorageLike {
   data = new Map<string, string>()

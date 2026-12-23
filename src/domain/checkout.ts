@@ -85,7 +85,7 @@ export function validateSpecialRequest(req: SpecialRequest): ValidationResult<Sp
   if (!req.model.trim() && !req.fit.trim()) errors.model = 'Indica el modelo o al menos el corte que buscas.'
   if (req.waist) {
     const w = Number(req.waist)
-    if (!Number.isInteger(w) || w < 24 || w > 48) errors.waist = 'Cintura entre W24 y W48.'
+    if (!Number.isInteger(w) || w < 24 || w > 52) errors.waist = 'Cintura entre W24 y W52.'
   }
   if (req.length) {
     const l = Number(req.length)

@@ -11,7 +11,7 @@ import {
   normalizePhone,
 } from '../src/domain/whatsapp.ts'
 import type { CheckoutData } from '../src/domain/types.ts'
-import { catalog, ctx } from './fixtures.ts'
+import { SKU, catalog, ctx } from './fixtures.ts'
 
 const rules = { today: '2026-12-13', pickupPoints: ['tienda-centro'] }
 const base: CheckoutData = { ...EMPTY_CHECKOUT, mode: 'domicilio', location: '06700' }
@@ -68,50 +68,75 @@ describe('validación de pedido especial', () => {
     const r = validateSpecialRequest({ ...EMPTY_SPECIAL, model: '501', waist: '60', length: '20' })
     assert.ok(r.errors.waist)
     assert.ok(r.errors.length)
-    assert.equal(validateSpecialRequest({ ...EMPTY_SPECIAL, model: '501', waist: '44', length: '36' }).valid, true)
+    assert.equal(validateSpecialRequest({ ...EMPTY_SPECIAL, model: '514', waist: '50', length: '32' }).valid, true)
   })
 })
 
 describe('mensaje y URL de WhatsApp', () => {
-  const lines = resolveCart(addToCart(addToCart([], 'DEMO-501-STW-3232', 2), 'DEMO-TRK-STW-M'), catalog)
+  const priced = resolveCart(addToCart(addToCart([], SKU.p32, 2), SKU.p30), catalog)
+  const mixed = resolveCart(addToCart(addToCart([], SKU.p32, 2), SKU.d7, 1, 'Azul claro'), catalog)
+  const allPending = resolveCart(addToCart([], SKU.ae30, 1, 'Negro'), catalog)
 
-  it('incluye SKU, modelo, corte/lavado, talla, cantidad, precios, subtotal y entrega', () => {
-    const msg = buildOrderMessage(lines, { ...base, customerName: 'Ana', notes: '¿L32 o L34?', timing: 'fecha', date: '2026-12-20' }, ctx)
+  it('incluye marca, modelo, corte, SKU, talla, tono, cantidad, subtotal y entrega', () => {
+    const msg = buildOrderMessage(priced, { ...base, customerName: 'Ana', notes: '¿Largo 30 o 32?', timing: 'fecha', date: '2026-12-20' }, ctx)
     for (const expected of [
       'Hola, Tienda Test.',
-      '[DEMO]',
-      '1) 501® Original — Recto clásico',
-      'SKU: DEMO-501-STW-3232',
-      'Lavado: Medium Stonewash | Talla: W32 L32',
+      '[VISTA PREVIA]',
+      '1) Levi’s 501 Original — Corte recto de botones',
+      `SKU: ${SKU.p32}`,
+      'Talla: 32x32 | Tono: sin preferencia',
       'Cantidad: 2 x $1,499.00 MXN = $2,998.00 MXN',
-      '2) Type III Trucker — Chamarra regular',
-      'SKU: DEMO-TRK-STW-M',
-      'Talla: M',
-      'Subtotal de productos (3 piezas): $5,197.00 MXN',
+      'Talla: 30x32',
+      '*Subtotal de productos (3 piezas): $4,497.00 MXN*',
       'Envío: por confirmar',
       'Nombre: Ana',
       'Modalidad: Envío a domicilio',
       'Ciudad / zona / CP: 06700',
       'Fecha: Para el 20/12/2026',
-      'Observaciones: ¿L32 o L34?',
+      'Observaciones: ¿Largo 30 o 32?',
     ]) {
       assert.ok(msg.includes(expected), `falta: ${expected}\n---\n${msg}`)
     }
+    assert.ok(!msg.includes('Por confirmar en chat'))
+  })
+
+  it('lleva la preferencia de tono de cada prenda', () => {
+    const msg = buildOrderMessage(mixed, base, ctx)
+    assert.ok(msg.includes('Talla: T7 | Tono: Azul claro'), msg)
+    assert.ok(msg.includes('Talla: 32x32 | Tono: sin preferencia'), msg)
+  })
+
+  it('con alguna pieza sin precio: total "Por confirmar en chat" y subtotal parcial', () => {
+    const msg = buildOrderMessage(mixed, base, ctx)
+    assert.ok(msg.includes('2) Levi’s 721 High Rise Skinny — Corte skinny tiro alto'), msg)
+    assert.ok(msg.includes('Cantidad: 1 x Precio por confirmar'), msg)
+    assert.ok(msg.includes('*Subtotal de productos (3 piezas): Por confirmar en chat*'), msg)
+    assert.ok(msg.includes('Piezas con precio: $2,998.00 MXN · 1 pieza con precio por confirmar.'), msg)
+  })
+
+  it('sin ningún precio no muestra montos en cero', () => {
+    const msg = buildOrderMessage(allPending, base, ctx)
+    assert.ok(msg.includes('American Eagle Skinny Stretch · Caballero'), msg)
+    assert.ok(msg.includes('Talla: T.30 | Tono: Negro'), msg)
+    assert.ok(msg.includes('*Subtotal de productos (1 pieza): Por confirmar en chat*'), msg)
+    assert.ok(!msg.includes('$0.00'), msg)
   })
 
   it('en recolección muestra el punto y no la zona', () => {
-    const msg = buildOrderMessage(lines, { ...EMPTY_CHECKOUT, mode: 'recoleccion', pickupPoint: 'tienda-centro', location: 'zzz' }, ctx)
+    const msg = buildOrderMessage(priced, { ...EMPTY_CHECKOUT, mode: 'recoleccion', pickupPoint: 'tienda-centro', location: 'zzz' }, ctx)
     assert.ok(msg.includes('Punto de recolección: Tienda Centro'))
     assert.ok(!msg.includes('zzz'))
     assert.ok(msg.includes('Fecha: Lo antes posible'))
   })
 
-  it('genera el mensaje de una sola prenda', () => {
-    const one = resolveCart([{ sku: 'DEMO-501-RIN-3230', qty: 1 }], catalog)[0]
+  it('genera el mensaje de una sola prenda (con precio y pendiente)', () => {
+    const one = resolveCart([{ sku: SKU.p30, qty: 1, tone: 'Gris' }], catalog)[0]
     const msg = buildSingleItemMessage(one, ctx)
-    assert.ok(msg.includes('SKU: DEMO-501-RIN-3230'))
-    assert.ok(msg.includes('Talla: W32 L30'))
-    assert.ok(msg.includes('Subtotal: $1,599.00 MXN'))
+    assert.ok(msg.includes(`SKU: ${SKU.p30}`))
+    assert.ok(msg.includes('Talla: 30x32 | Tono: Gris'))
+    assert.ok(msg.includes('*Subtotal (1 pieza): $1,499.00 MXN*'))
+    const msg2 = buildSingleItemMessage(allPending[0], ctx)
+    assert.ok(msg2.includes('*Subtotal (1 pieza): Por confirmar en chat*'), msg2)
   })
 
   it('genera el mensaje de pedido especial', () => {
@@ -130,7 +155,7 @@ describe('mensaje y URL de WhatsApp', () => {
   })
 
   it('construye la URL wa.me con el texto codificado, o null sin teléfono', () => {
-    const msg = 'Hola & adiós\nW32 L32 · $1,499.00 MXN #1'
+    const msg = 'Hola & adiós\n32x32 · Tono: azul / negro #1 · Precio por confirmar'
     const url = buildWhatsAppUrl('5512345678', msg)
     assert.ok(url)
     assert.ok(url.startsWith('https://wa.me/525512345678?text='))

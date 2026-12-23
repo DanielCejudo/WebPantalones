@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" width="800" height="1000" role="img" aria-label="Silueta ilustrativa del corte Skinny stretch · American Eagle">
+<defs><pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#111622" stroke-opacity="0.06"/></pattern></defs>
+<rect width="800" height="1000" fill="#F6F4EF"/>
+<rect width="800" height="1000" fill="url(#grid)"/>
+<rect x="24" y="24" width="752" height="952" fill="none" stroke="#111622" stroke-opacity="0.14"/>
+<text x="44" y="62" font-family="'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="15" letter-spacing="2" fill="#111622" opacity="0.7">SILUETA DEL CORTE · ILUSTRATIVA</text>
+<text x="756" y="62" text-anchor="end" font-family="'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="15" letter-spacing="2" fill="#C8102E">AE</text>
+<path d="M250.0,110.0 C248.9,137.3 246.6,207.8 244.0,259.1 C241.4,310.4 235.3,327.5 236.0,390.0 C236.7,452.5 244.7,501.0 248.0,600.0 C251.3,699.0 252.9,869.5 254.0,930.0 L382.0,930.0 C381.6,869.5 377.8,697.5 380.0,600.0 C382.2,502.5 391.4,435.0 394.0,398.0 Q400,376 406.0,398.0 C408.6,435.0 417.8,502.5 420.0,600.0 C422.2,697.5 418.4,869.5 418.0,930.0 L546.0,930.0 C547.1,869.5 548.7,699.0 552.0,600.0 C555.3,501.0 563.3,452.5 564.0,390.0 C564.7,327.5 558.6,310.4 556.0,259.1 C553.4,207.8 551.1,137.3 550.0,110.0 Z" fill="none" stroke="#111622" stroke-opacity="0.3" stroke-width="2" stroke-dasharray="6 8"/>
+<path d="M256.0,110.0 C254.9,136.0 250.0,203.5 250.0,251.9 C250.0,300.3 251.8,310.2 256.0,374.0 C260.2,437.8 267.5,498.1 273.0,600.0 C278.5,701.9 283.6,869.5 286.0,930.0 L370.0,930.0 C370.9,869.5 370.6,700.5 375.0,600.0 C379.4,499.5 390.5,422.0 394.0,382.0 Q400,360 406.0,382.0 C409.5,422.0 420.6,499.5 425.0,600.0 C429.4,700.5 429.1,869.5 430.0,930.0 L514.0,930.0 C516.4,869.5 521.5,701.9 527.0,600.0 C532.5,498.1 539.8,437.8 544.0,374.0 C548.2,310.2 550.0,300.3 550.0,251.9 C550.0,203.5 545.1,136.0 544.0,110.0 Z" fill="#26375C" fill-opacity="0.14" stroke="#111622" stroke-width="3" stroke-linejoin="round"/>
+<rect x="256" y="110" width="288" height="42" fill="none" stroke="#111622" stroke-width="3"/>
+<path d="M394.0,382.0 C390.5,422.0 379.4,499.5 375.0,600.0 C370.6,700.5 370.9,869.5 370.0,930.0" fill="none" stroke="#A8642A" stroke-width="1.5" stroke-dasharray="4 6"/>
+<path d="M406.0,382.0 C409.5,422.0 420.6,499.5 425.0,600.0 C429.4,700.5 429.1,869.5 430.0,930.0" fill="none" stroke="#A8642A" stroke-width="1.5" stroke-dasharray="4 6"/>
+<text x="44" y="948" font-family="Impact, 'Haettenschweiler', 'Arial Narrow Bold', 'Oswald', sans-serif" font-size="40" fill="#111622" letter-spacing="1">SKINNY STRETCH · AMERICAN EAGLE</text>
+<text x="756" y="948" text-anchor="end" font-family="'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="14" fill="#111622" opacity="0.6">PUNTEADO: 501 DE REFERENCIA</text>
+</svg>

@@ -1,92 +1,110 @@
 // Tipos de dominio puros: sin React ni DOM. Se pueden reutilizar en un panel
 // administrador, una API o pruebas con `node --test`.
 
-export type CategoryId = 'rectos' | 'holgados' | 'slim' | 'chamarras-otros'
+/** Líneas del catálogo real (CATALOGO_DICIEMBRE.pdf). */
+export type CategoryId = 'caballero-l32' | 'caballero-l30' | 'tallas-extra' | 'dama' | 'american-eagle'
 
-export type GarmentKind = 'pant' | 'short' | 'jacket' | 'shirt'
+export type Brand = 'Levi’s' | 'American Eagle'
 
-export type FitId = 'straight' | 'regular' | 'slim' | 'slim-taper' | 'relaxed' | 'loose' | 'baggy' | 'top'
+/** Cortes reales del catálogo (ver src/config/fits.ts). */
+export type FitId =
+  | 'recto-botones' // 501
+  | 'recto-cierre' // 514 / 505
+  | 'slim-stretch' // 511 / 512
+  | 'bootcut' // 527
+  | 'skinny-dama' // 721
+  | 'acampanado-dama' // 515
+  | 'skinny-ae' // American Eagle
 
-export interface ProductImages {
-  /** Vista frontal 4:5 */
-  front: string
-  /** Detalle de tejido / etiqueta 4:5 */
-  detail: string
-  /** Silueta técnica 4:5 */
-  silhouette: string
-}
-
-export interface Wash {
-  id: string
-  name: string
-  /** Código corto para el SKU (3 letras) */
-  code: string
-  /** Color de muestra para el selector */
-  swatch: string
-  images: ProductImages
-}
-
-/** Talla de pantalón W×L o talla alfa para prendas superiores. */
+/**
+ * Talla tal como viene en el PDF:
+ *  - wl:    cintura × largo de caballero (30x32)
+ *  - waist: solo cintura, sin largo confirmado (512)
+ *  - dama:  talla numérica de dama (T7)
+ *  - ae:    talla American Eagle (T.30)
+ */
 export type Size =
   | { type: 'wl'; waist: number; length: number }
-  | { type: 'alpha'; label: 'XS' | 'S' | 'M' | 'L' | 'XL' | 'XXL' }
+  | { type: 'waist'; waist: number }
+  | { type: 'dama'; n: number }
+  | { type: 'ae'; n: number }
 
 export interface Variant {
   sku: string
-  washId: string
   size: Size
-  /** Precio unitario en MXN (entero, pesos) */
-  price: number
+  /** Precio unitario en MXN (entero). `null` = precio por confirmar con el cliente. */
+  price: number | null
+  /** Foto real de esta talla (muestra todos los tonos disponibles). */
+  image: string
   available: boolean
 }
 
-export interface Fabric {
-  /** Onzaje de la mezclilla, ej. 12.5 */
-  weightOz: number
-  composition: string
-  /** Tiro: Bajo / Medio / Alto */
-  rise?: string
-  notes?: string
+export interface Spec {
+  label: string
+  value: string
 }
 
 export interface Product {
   id: string
-  /** Código de modelo visible: 501®, 511™ … */
+  brand: Brand
+  /** Código de modelo visible: 501, 721, Skinny … */
   modelCode: string
   name: string
   category: CategoryId
-  kind: GarmentKind
   fit: FitId
-  /** Etiqueta legible del corte: "Recto clásico" */
+  /** Etiqueta legible del corte, con el texto del PDF: "Corte recto de botones" */
   fitLabel: string
   description: string
-  fabric: Fabric
+  /** Datos de ficha (solo los que aparecen en el catálogo). */
+  specs: Spec[]
   fitAdvice: string
-  washes: Wash[]
+  /** Foto de cuerpo completo del modelo. */
+  cover: string
+  /** Fotos extra comunes a todas las tallas (p. ej. 512). */
+  gallery?: string[]
   variants: Variant[]
   featured?: boolean
+  /** true mientras falten precios reales y datos de tienda. */
   isDemo: boolean
   tags?: string[]
+  /** Aviso visible en la ficha (p. ej. "Largo por confirmar en chat"). */
+  note?: string
 }
 
 export interface CartLine {
   sku: string
   qty: number
+  /** Tono / preferencia que el comprador vio en la foto (opcional). */
+  tone?: string
 }
 
 /** Línea del carrito con los datos del catálogo ya resueltos. */
 export interface ResolvedLine {
+  /** Identidad de la línea: SKU + tono */
+  key: string
   sku: string
   qty: number
+  tone: string
   productId: string
+  brand: Brand
   modelCode: string
   name: string
   fitLabel: string
-  washName: string
   sizeLabel: string
-  unitPrice: number
-  lineTotal: number
+  image: string
+  unitPrice: number | null
+  lineTotal: number | null
   isDemo: boolean
+}
+
+export interface Totals {
+  pieces: number
+  /** Suma de las piezas que sí tienen precio */
+  pricedAmount: number
+  /** Piezas sin precio confirmado */
+  pendingPieces: number
+  /** true si todas las piezas tienen precio */
+  complete: boolean
 }
 
 export type DeliveryMode = 'domicilio' | 'local' | 'recoleccion'

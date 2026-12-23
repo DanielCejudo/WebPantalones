@@ -1,7 +1,8 @@
 import { motion } from 'motion/react'
 import { ArrowUpRight } from 'lucide-react'
 import { featuredNotes, featuredProducts } from '../config/catalog.ts'
-import { formatMXNShort, priceRange } from '../domain/index.ts'
+import { priceRange, priceTeaser } from '../domain/index.ts'
+import type { ProductId } from '../config/catalog.ts'
 import { SmartImage } from './SmartImage.tsx'
 
 interface Props {
@@ -25,7 +26,7 @@ export function Featured({ onOpen }: Props) {
         variants={{ show: { transition: { staggerChildren: 0.12 } } }}
       >
         {featuredProducts.map((p, i) => {
-          const wash = p.washes[0]
+          const range = priceRange(p)
           return (
             <motion.li
               key={p.id}
@@ -36,15 +37,18 @@ export function Featured({ onOpen }: Props) {
                 {String(i + 1).padStart(2, '0')}
               </span>
               <div className="feature__media">
-                <SmartImage src={wash.images.front} alt={`${p.modelCode} ${p.name}, ${wash.name}`} />
+                <SmartImage src={p.cover} alt={`${p.brand} ${p.modelCode} ${p.name}: foto del modelo`} />
               </div>
               <div className="feature__text">
                 <p className="mono feature__code">
-                  {p.modelCode} <span className="demo-badge">Demo</span>
+                  {p.brand} · {p.modelCode} {p.isDemo && <span className="demo-badge">Vista previa</span>}
                 </p>
                 <h3 className="feature__name">{p.name}</h3>
-                <p className="feature__note">{featuredNotes[p.id] ?? p.description}</p>
-                <p className="mono feature__price">desde {formatMXNShort(priceRange(p).min)} MXN</p>
+                <p className="feature__note">{featuredNotes[p.id as ProductId] ?? p.description}</p>
+                <p className={`mono feature__price ${range ? '' : 'is-pending'}`}>
+                  {priceTeaser(p)}
+                  {range && ' MXN'}
+                </p>
                 <motion.button
                   type="button"
                   className="btn btn--line"

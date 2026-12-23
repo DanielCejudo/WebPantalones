@@ -1,4 +1,4 @@
-import { clampQty } from './cart.ts'
+import { clampQty, lineKey, normalizeTone } from './cart.ts'
 import type { CartLine, CheckoutData } from './types.ts'
 
 /** Subconjunto de la API Storage: permite inyectar localStorage o un mock. */
@@ -8,11 +8,13 @@ export interface StorageLike {
   removeItem(key: string): void
 }
 
-export const CART_KEY = 'catalogo-denim:pedido:v1'
+/** v2: catálogo real (SKU por talla + tono). Los pedidos v1 de la demo se descartan. */
+export const CART_KEY = 'catalogo-denim:pedido:v2'
+const CART_VERSION = 2
 export const CHECKOUT_KEY = 'catalogo-denim:entrega:v1'
 
 interface PersistedCart {
-  version: 1
+  version: typeof CART_VERSION
   lines: CartLine[]
   savedAt: string
 }
@@ -32,14 +34,19 @@ export function loadCart(storage: StorageLike | undefined, knownSkus?: Set<strin
   if (!raw) return []
   try {
     const data = JSON.parse(raw) as Partial<PersistedCart>
-    if (data?.version !== 1 || !Array.isArray(data.lines)) return []
-    const merged = new Map<string, number>()
+    if (data?.version !== CART_VERSION || !Array.isArray(data.lines)) return []
+    const merged = new Map<string, CartLine>()
     for (const l of data.lines) {
       if (!l || typeof l.sku !== 'string' || typeof l.qty !== 'number' || !(l.qty > 0)) continue
       if (knownSkus && !knownSkus.has(l.sku)) continue
-      merged.set(l.sku, clampQty((merged.get(l.sku) ?? 0) + l.qty))
+      const tone = typeof l.tone === 'string' ? normalizeTone(l.tone) : ''
+      const key = lineKey(l.sku, tone)
+      const prev = merged.get(key)
+      const qty = clampQty((prev?.qty ?? 0) + l.qty)
+      // Se conserva el texto del primer tono guardado (las claves ignoran mayúsculas).
+      merged.set(key, tone ? { sku: l.sku, qty, tone: prev?.tone ?? tone } : { sku: l.sku, qty })
     }
-    return [...merged].map(([sku, qty]) => ({ sku, qty }))
+    return [...merged.values()]
   } catch {
     return []
   }
@@ -47,7 +54,7 @@ export function loadCart(storage: StorageLike | undefined, knownSkus?: Set<strin
 
 export function saveCart(storage: StorageLike | undefined, lines: CartLine[], now = new Date()): void {
   if (!storage) return
-  const payload: PersistedCart = { version: 1, lines, savedAt: now.toISOString() }
+  const payload: PersistedCart = { version: CART_VERSION, lines, savedAt: now.toISOString() }
   try {
     storage.setItem(CART_KEY, JSON.stringify(payload))
   } catch {

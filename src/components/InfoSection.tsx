@@ -87,7 +87,7 @@ export function Footer() {
       <p className="site-footer__brand display">{store.name}</p>
       <p className="site-footer__legal">{store.legal}</p>
       <p className="mono site-footer__meta">
-        Precios en MXN · IVA incluido · <span className="demo-badge">Demo</span>
+        Precios en MXN · por confirmar en chat · <span className="demo-badge">Vista previa</span>
       </p>
     </footer>
   )

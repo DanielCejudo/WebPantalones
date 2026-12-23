@@ -12,11 +12,13 @@ import { useRef } from 'react'
 import { ArrowDown, ArrowRight } from 'lucide-react'
 import { products } from '../config/catalog.ts'
 import { store } from '../config/store.ts'
-import { formatMXNShort, priceRange } from '../domain/index.ts'
+import { findProduct, priceTeaser } from '../domain/index.ts'
 import { SmartImage } from './SmartImage.tsx'
 
-const hero = products.find((p) => p.id === '501-original') ?? products[0]
-const heroWash = hero.washes.find((w) => w.id === 'rinse') ?? hero.washes[0]
+// Portada: 501 al centro, 721 Dama y American Eagle a los lados (fotos reales del catálogo).
+const hero = findProduct(products, '501-l32') ?? products[0]
+const sideLeft = findProduct(products, '721-dama') ?? hero
+const sideRight = findProduct(products, 'ae-skinny') ?? hero
 
 interface Props {
   onOpenProduct: (id: string) => void
@@ -45,7 +47,7 @@ function Kicker() {
     <p className="hero__kicker mono">
       <span>{store.tagline}</span>
       <span aria-hidden="true">·</span>
-      <span>Temporada 2026</span>
+      <span>Colección Premium · Otoño 2026</span>
     </p>
   )
 }
@@ -58,23 +60,22 @@ function Cards({ spread, onOpenProduct }: { spread?: MotionValue<number>; onOpen
   const leftR = useTransform(s, [0, 1], [0, -7])
   const rightR = useTransform(s, [0, 1], [0, 6])
   const sideOpacity = useTransform(s, [0, 0.25], [0, 1])
-  const { min } = priceRange(hero)
 
   return (
     <div className="hero__cards">
       <motion.div className="hero__card hero__card--side" style={{ x: leftX, rotate: leftR, opacity: sideOpacity }} aria-hidden="true">
-        <SmartImage src={heroWash.images.detail} alt="" eager />
+        <SmartImage src={sideLeft.cover} alt="" eager />
       </motion.div>
       <motion.div className="hero__card hero__card--side" style={{ x: rightX, rotate: rightR, opacity: sideOpacity }} aria-hidden="true">
-        <SmartImage src={heroWash.images.silhouette} alt="" eager />
+        <SmartImage src={sideRight.cover} alt="" eager />
       </motion.div>
       <button type="button" className="hero__card hero__card--main" onClick={() => onOpenProduct(hero.id)}>
-        <SmartImage src={heroWash.images.front} alt={`${hero.modelCode} ${hero.name}, lavado ${heroWash.name}`} eager />
+        <SmartImage src={hero.cover} alt={`${hero.brand} ${hero.modelCode} ${hero.name}: ${hero.fitLabel.toLowerCase()}`} eager />
         <span className="hero__card-caption mono">
           <span>
             {hero.modelCode} {hero.name}
           </span>
-          <span>desde {formatMXNShort(min)}</span>
+          <span>{priceTeaser(hero)}</span>
         </span>
       </button>
     </div>
@@ -124,15 +125,15 @@ function ScrollHero({ onOpenProduct }: Props) {
           <div className="hero__denim" aria-hidden="true" />
           <motion.div className="hero__inner" style={{ scale: innerScale, y: innerY }}>
             <motion.p className="hero__inner-title display" style={{ y: innerTitleY, opacity: innerTitleOpacity }} aria-hidden="true">
-              501<sup>®</sup>
+              {hero.modelCode}<sup>®</sup>
             </motion.p>
             <Cards spread={spread} onOpenProduct={onOpenProduct} />
           </motion.div>
           <motion.span className="hero__tag hero__tag--oz mono" style={{ y: tagY1 }} aria-hidden="true">
-            12.5 OZ · 100 % ALGODÓN
+            {products.length} MODELOS · LEVI’S® × AE
           </motion.span>
           <motion.span className="hero__tag hero__tag--red mono" style={{ y: tagY2 }} aria-hidden="true">
-            W32 × L32
+            W28 — W50
           </motion.span>
         </motion.div>
 
@@ -161,7 +162,7 @@ function StaticHero({ onOpenProduct }: Props) {
         <div className="hero__denim" aria-hidden="true" />
         <div className="hero__inner">
           <p className="hero__inner-title display" aria-hidden="true">
-            501<sup>®</sup>
+            {hero.modelCode}<sup>®</sup>
           </p>
           <Cards onOpenProduct={onOpenProduct} />
         </div>

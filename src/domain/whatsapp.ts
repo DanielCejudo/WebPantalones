@@ -1,7 +1,7 @@
 import { requiresLocation } from './checkout.ts'
-import { formatMXN } from './format.ts'
+import { PRICE_PENDING, TOTAL_PENDING, formatMXN } from './format.ts'
 import type { CheckoutData, DeliveryMode, ResolvedLine, SpecialRequest, TimingPreference } from './types.ts'
-import { subtotal } from './cart.ts'
+import { cartTotals } from './cart.ts'
 
 export interface MessageContext {
   storeName: string
@@ -40,16 +40,36 @@ export function formatDateMX(iso: string): string {
 }
 
 function lineBlock(line: ResolvedLine, index: number): string {
+  const price =
+    line.unitPrice === null
+      ? `${line.qty} x ${PRICE_PENDING}`
+      : `${line.qty} x ${formatMXN(line.unitPrice)} = ${formatMXN(line.unitPrice * line.qty)}`
   return [
-    `${index + 1}) ${line.modelCode} ${line.name} — ${line.fitLabel}`,
+    `${index + 1}) ${line.brand} ${line.modelCode} ${line.name} — ${line.fitLabel}`,
     `   SKU: ${line.sku}`,
-    `   Lavado: ${line.washName} | Talla: ${line.sizeLabel}`,
-    `   Cantidad: ${line.qty} x ${formatMXN(line.unitPrice)} = ${formatMXN(line.unitPrice * line.qty)}`,
+    `   Talla: ${line.sizeLabel} | Tono: ${line.tone || 'sin preferencia (lo confirmo en el chat)'}`,
+    `   Cantidad: ${price}`,
   ].join('\n')
 }
 
+/** Renglones de subtotal: si alguna pieza no tiene precio, el total queda por confirmar. */
+function totalBlock(lines: ResolvedLine[], label: string): string[] {
+  const t = cartTotals(lines)
+  const pieces = `${t.pieces} ${t.pieces === 1 ? 'pieza' : 'piezas'}`
+  if (t.complete) return [`*${label} (${pieces}): ${formatMXN(t.pricedAmount)}*`]
+  const out = [`*${label} (${pieces}): ${TOTAL_PENDING}*`]
+  if (t.pricedAmount > 0) {
+    out.push(`Piezas con precio: ${formatMXN(t.pricedAmount)} · ${t.pendingPieces} ${t.pendingPieces === 1 ? 'pieza' : 'piezas'} con precio por confirmar.`)
+  } else {
+    out.push('Precio por confirmar: ¿me comparten el costo de cada pieza?')
+  }
+  return out
+}
+
 function demoNotice(lines: Array<{ isDemo: boolean }>): string[] {
-  return lines.some((l) => l.isDemo) ? ['[DEMO] Productos de muestra: catálogo de demostración.', ''] : []
+  return lines.some((l) => l.isDemo)
+    ? ['[VISTA PREVIA] Catálogo en preparación: precios y existencias por confirmar.', '']
+    : []
 }
 
 export function describeTiming(checkout: Pick<CheckoutData, 'timing' | 'date'>): string {
@@ -67,8 +87,7 @@ export function buildOrderMessage(lines: ResolvedLine[], checkout: CheckoutData,
     if (i < lines.length - 1) out.push('')
   })
   out.push('')
-  const pieces = lines.reduce((n, l) => n + l.qty, 0)
-  out.push(`*Subtotal de productos (${pieces} ${pieces === 1 ? 'pieza' : 'piezas'}): ${formatMXN(subtotal(lines))}*`)
+  out.push(...totalBlock(lines, 'Subtotal de productos'))
   out.push('Envío: por confirmar en este chat.')
   out.push('')
   out.push('*ENTREGA*')
@@ -81,7 +100,7 @@ export function buildOrderMessage(lines: ResolvedLine[], checkout: CheckoutData,
   out.push(`Fecha: ${describeTiming(checkout)}`)
   if (checkout.notes.trim()) out.push(`Observaciones: ${checkout.notes.trim()}`)
   out.push('')
-  out.push('¿Me confirman disponibilidad de talla y costo de envío? Gracias.')
+  out.push('¿Me confirman disponibilidad de talla y tono, precio y costo de envío? Gracias.')
   return out.join('\n')
 }
 
@@ -93,7 +112,7 @@ export function buildSingleItemMessage(line: ResolvedLine, ctx: Pick<MessageCont
     ...demoNotice([line]),
     lineBlock(line, 0),
     '',
-    `*Subtotal: ${formatMXN(line.unitPrice * line.qty)}*`,
+    ...totalBlock([line], 'Subtotal'),
     '',
     '¿Está disponible en mi talla? Me gustaría saber opciones y costo de envío.',
   ].join('\n')

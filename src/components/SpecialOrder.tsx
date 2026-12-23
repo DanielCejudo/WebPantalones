@@ -4,16 +4,16 @@ import type { FormEvent } from 'react'
 import { Search } from 'lucide-react'
 import { products } from '../config/catalog.ts'
 import { fitGuide } from '../config/fits.ts'
-import { EMPTY_SPECIAL, validateSpecialRequest } from '../domain/index.ts'
+import { EMPTY_SPECIAL, TONE_SUGGESTIONS, validateSpecialRequest } from '../domain/index.ts'
 import type { FieldErrors, SpecialRequest } from '../domain/index.ts'
 
 interface Props {
   onSubmit: (req: SpecialRequest) => void
 }
 
-const modelOptions = [...new Set(products.map((p) => `${p.modelCode} ${p.name}`))]
-const washOptions = [...new Set(products.flatMap((p) => p.washes.map((w) => w.name)))]
-const fitOptions = [...fitGuide.map((f) => `${f.name} (${f.modelCode})`), 'Slim taper', 'Bootcut', 'Skinny', 'Otro']
+const modelOptions = [...new Set(products.map((p) => `${p.brand} ${p.modelCode} ${p.name}`))]
+const washOptions = [...TONE_SUGGESTIONS]
+const fitOptions = [...fitGuide.map((f) => `${f.name} (${f.modelCode})`), 'Otro']
 
 export function SpecialOrder({ onSubmit }: Props) {
   const uid = useId()
@@ -52,7 +52,7 @@ export function SpecialOrder({ onSubmit }: Props) {
           ¿No está tu <em>talla</em>?
         </h2>
         <p className="section__lede">
-          Buscamos cortes, lavados y medidas fuera de existencia: W27 a W44, largos L28 a L36 y ediciones de archivo. Te
+          ¿Buscas una talla que no viene en el catálogo, como 42x32, 40x30, 721 T11 o T13, o 515 T3? Cuéntanos y te
           respondemos por WhatsApp con opciones y tiempos.
         </p>
         <ul className="special__steps mono">
@@ -70,7 +70,7 @@ export function SpecialOrder({ onSubmit }: Props) {
       <form className="special__form" onSubmit={submit} noValidate>
         <div className="field">
           <label htmlFor={`${uid}-model`}>Modelo</label>
-          <input id={`${uid}-model`} name="model" list={`${uid}-models`} placeholder="Ej. 501® Original, 550™…" value={req.model} onChange={(e) => set('model', e.target.value)} {...aria('model')} />
+          <input id={`${uid}-model`} name="model" list={`${uid}-models`} placeholder="Ej. 514 en 42x32, 721 T11…" value={req.model} onChange={(e) => set('model', e.target.value)} {...aria('model')} />
           <datalist id={`${uid}-models`}>
             {modelOptions.map((m) => (
               <option key={m} value={m} />
@@ -89,7 +89,7 @@ export function SpecialOrder({ onSubmit }: Props) {
         </div>
         <div className="field">
           <label htmlFor={`${uid}-wash`}>Lavado o color</label>
-          <input id={`${uid}-wash`} name="wash" list={`${uid}-washes`} placeholder="Ej. Rinse, negro, claro…" value={req.wash} onChange={(e) => set('wash', e.target.value)} />
+          <input id={`${uid}-wash`} name="wash" list={`${uid}-washes`} placeholder="Ej. negro, azul claro…" value={req.wash} onChange={(e) => set('wash', e.target.value)} />
           <datalist id={`${uid}-washes`}>
             {washOptions.map((w) => (
               <option key={w} value={w} />

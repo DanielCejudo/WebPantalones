@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react'
 import { products } from '../config/catalog.ts'
 import {
   addToCart,
+  cartTotals,
   decrement,
   increment,
   itemCount,
@@ -9,7 +10,6 @@ import {
   removeFromCart,
   resolveCart,
   saveCart,
-  subtotal,
 } from '../domain/index.ts'
 import type { CartLine, StorageLike } from '../domain/index.ts'
 
@@ -37,11 +37,12 @@ export function useOrder() {
     cart,
     lines,
     count: itemCount(cart),
-    subtotal: subtotal(lines),
-    add: useCallback((sku: string, qty = 1) => setCart((c) => addToCart(c, sku, qty)), []),
-    inc: useCallback((sku: string) => setCart((c) => increment(c, sku)), []),
-    dec: useCallback((sku: string) => setCart((c) => decrement(c, sku)), []),
-    remove: useCallback((sku: string) => setCart((c) => removeFromCart(c, sku)), []),
+    totals: cartTotals(lines),
+    add: useCallback((sku: string, qty = 1, tone?: string) => setCart((c) => addToCart(c, sku, qty, tone)), []),
+    // inc/dec/remove reciben la clave de línea (SKU + tono): ResolvedLine.key
+    inc: useCallback((key: string) => setCart((c) => increment(c, key)), []),
+    dec: useCallback((key: string) => setCart((c) => decrement(c, key)), []),
+    remove: useCallback((key: string) => setCart((c) => removeFromCart(c, key)), []),
     clear: useCallback(() => setCart([]), []),
   }
 }

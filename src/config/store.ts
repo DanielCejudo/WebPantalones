@@ -23,7 +23,7 @@ export const store = {
     { days: 'Domingo', time: '12:00 – 17:00' },
   ],
   legal:
-    'Levi’s®, 501®, Red Tab™ y los códigos de modelo son marcas de Levi Strauss & Co. Este sitio es una demostración independiente de catálogo; productos, precios y existencias son de muestra.',
+    'Levi’s®, 501® y los códigos de modelo son marcas de Levi Strauss & Co. American Eagle® es marca de American Eagle Outfitters, Inc. Sitio de catálogo independiente en preparación: precios y existencias por confirmar.',
 } as const
 
 export interface DeliveryModeInfo {

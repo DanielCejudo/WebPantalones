@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" width="800" height="1000" role="img" aria-label="Silueta ilustrativa del corte Acampanado · Dama">
+<defs><pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#111622" stroke-opacity="0.06"/></pattern></defs>
+<rect width="800" height="1000" fill="#F6F4EF"/>
+<rect width="800" height="1000" fill="url(#grid)"/>
+<rect x="24" y="24" width="752" height="952" fill="none" stroke="#111622" stroke-opacity="0.14"/>
+<text x="44" y="62" font-family="'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="15" letter-spacing="2" fill="#111622" opacity="0.7">SILUETA DEL CORTE · ILUSTRATIVA</text>
+<text x="756" y="62" text-anchor="end" font-family="'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="15" letter-spacing="2" fill="#C8102E">515</text>
+<path d="M250.0,110.0 C248.9,137.3 246.6,207.8 244.0,259.1 C241.4,310.4 235.3,327.5 236.0,390.0 C236.7,452.5 244.7,501.0 248.0,600.0 C251.3,699.0 252.9,869.5 254.0,930.0 L382.0,930.0 C381.6,869.5 377.8,697.5 380.0,600.0 C382.2,502.5 391.4,435.0 394.0,398.0 Q400,376 406.0,398.0 C408.6,435.0 417.8,502.5 420.0,600.0 C422.2,697.5 418.4,869.5 418.0,930.0 L546.0,930.0 C547.1,869.5 548.7,699.0 552.0,600.0 C555.3,501.0 563.3,452.5 564.0,390.0 C564.7,327.5 558.6,310.4 556.0,259.1 C553.4,207.8 551.1,137.3 550.0,110.0 Z" fill="none" stroke="#111622" stroke-opacity="0.3" stroke-width="2" stroke-dasharray="6 8"/>
+<path d="M262.0,110.0 C260.9,138.8 257.5,212.6 256.0,267.2 C254.5,321.8 251.6,347.0 254.0,408.0 C256.4,469.0 272.9,504.3 269.0,600.0 C265.1,695.7 239.6,869.5 233.0,930.0 L401.0,930.0 C396.6,869.5 378.3,694.2 377.0,600.0 C375.7,505.8 390.9,449.7 394.0,416.0 Q400,394 406.0,416.0 C409.1,449.7 424.3,505.8 423.0,600.0 C421.7,694.2 403.4,869.5 399.0,930.0 L567.0,930.0 C560.4,869.5 534.9,695.7 531.0,600.0 C527.1,504.3 543.6,469.0 546.0,408.0 C548.4,347.0 545.5,321.8 544.0,267.2 C542.5,212.6 539.1,138.8 538.0,110.0 Z" fill="#26375C" fill-opacity="0.14" stroke="#111622" stroke-width="3" stroke-linejoin="round"/>
+<rect x="262" y="110" width="276" height="42" fill="none" stroke="#111622" stroke-width="3"/>
+<path d="M394.0,416.0 C390.9,449.7 375.7,505.8 377.0,600.0 C378.3,694.2 396.6,869.5 401.0,930.0" fill="none" stroke="#A8642A" stroke-width="1.5" stroke-dasharray="4 6"/>
+<path d="M406.0,416.0 C409.1,449.7 424.3,505.8 423.0,600.0 C421.7,694.2 403.4,869.5 399.0,930.0" fill="none" stroke="#A8642A" stroke-width="1.5" stroke-dasharray="4 6"/>
+<text x="44" y="948" font-family="Impact, 'Haettenschweiler', 'Arial Narrow Bold', 'Oswald', sans-serif" font-size="40" fill="#111622" letter-spacing="1">ACAMPANADO · DAMA</text>
+<text x="756" y="948" text-anchor="end" font-family="'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="14" fill="#111622" opacity="0.6">PUNTEADO: 501 DE REFERENCIA</text>
+</svg>

@@ -9,7 +9,7 @@ import {
   buildWhatsAppUrl,
   findProduct,
 } from './domain/index.ts'
-import type { CatalogFilters, CategoryId, CheckoutData, ResolvedLine, SpecialRequest } from './domain/index.ts'
+import type { CatalogFilters, CheckoutData, FitId, ResolvedLine, SpecialRequest } from './domain/index.ts'
 import { useOrder } from './hooks/useOrder.ts'
 import { Catalog } from './components/Catalog.tsx'
 import { Featured } from './components/Featured.tsx'
@@ -31,7 +31,7 @@ export default function App() {
   const [orderOpen, setOrderOpen] = useState(false)
   const [preview, setPreview] = useState<string | null>(null)
   const [toast, setToast] = useState<string | null>(null)
-  const [filters, setFilters] = useState<CatalogFilters>({ category: 'todos', size: null })
+  const [filters, setFilters] = useState<CatalogFilters>({ category: 'todos', size: null, fit: null })
 
   const product = productId ? (findProduct(products, productId) ?? null) : null
 
@@ -59,13 +59,13 @@ export default function App() {
   const handleSingle = (line: ResolvedLine) => sendMessage(buildSingleItemMessage(line, messageContext))
   const handleSpecial = (req: SpecialRequest) => sendMessage(buildSpecialRequestMessage(req, messageContext))
 
-  const handleAdd = (sku: string, qty: number) => {
-    order.add(sku, qty)
+  const handleAdd = (sku: string, qty: number, tone: string) => {
+    order.add(sku, qty, tone)
     setToast('Prenda agregada a Tu pedido.')
   }
 
-  const showFit = (category: CategoryId) => {
-    setFilters({ category, size: null })
+  const showFit = (fit: FitId) => {
+    setFilters({ category: 'todos', size: null, fit })
     document.getElementById('catalogo')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
   }
 

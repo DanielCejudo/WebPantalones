@@ -13,6 +13,8 @@
   --red: #c8102e;
   --red-dark: #a10c25;
   --copper: #a8642a;
+  /* cobre oscurecido para texto pequeño (contraste ≥ 4.5:1 sobre papel) */
+  --copper-text: #85491a;
   --line: rgb(17 22 34 / 0.14);
   --line-strong: rgb(17 22 34 / 0.3);
 
@@ -477,13 +479,13 @@ body {
   inset: 0;
   overflow: hidden;
   border-radius: 4px;
-  background: var(--paper);
+  background: var(--paper-2);
   box-shadow: 0 30px 60px -20px rgb(0 0 0 / 0.55);
 }
 .hero__card img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain; /* fotos grupales: sin recortar pantalones ni la etiqueta de talla */
 }
 .hero__card--main {
   z-index: 2;
@@ -897,12 +899,12 @@ body {
   overflow: hidden;
   border-radius: 4px;
   aspect-ratio: 4 / 5;
-  background: var(--paper);
+  background: var(--paper-2);
 }
 .feature__media img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain; /* fotos grupales: sin recortar pantalones ni la etiqueta de talla */
   transition: transform 0.8s var(--ease);
 }
 .feature:hover .feature__media img {
@@ -1116,7 +1118,7 @@ body {
   inset: 0;
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain; /* fotos grupales: sin recortar pantalones ni la etiqueta de talla */
   transition:
     opacity 0.5s var(--ease),
     transform 0.8s var(--ease);
@@ -1633,7 +1635,7 @@ body {
 .pd__thumb img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain; /* fotos grupales: sin recortar pantalones ni la etiqueta de talla */
 }
 .pd__thumb.is-active,
 .pd__thumb:hover {
@@ -1916,7 +1918,7 @@ body {
 .line__img img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain; /* fotos grupales: sin recortar pantalones ni la etiqueta de talla */
 }
 .line__info {
   display: grid;
@@ -2091,4 +2093,322 @@ body {
 .toast .link-btn {
   color: #ff8b9d;
   flex: none;
+}
+
+/* ==========================================================================
+   Catálogo real: fotos grupales, tallas agrupadas, tono, precios pendientes
+   ========================================================================== */
+
+/* Guía de cortes con 7 cortes: tira deslizable en celular, rejilla en escritorio */
+.fits__tabs {
+  grid-template-columns: none;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(44%, 1fr);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+.fits__tabs::-webkit-scrollbar {
+  display: none;
+}
+.fits__tab {
+  scroll-snap-align: start;
+}
+@media (min-width: 720px) {
+  .fits__tabs {
+    grid-auto-flow: row;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    overflow: visible;
+  }
+}
+
+/* Filtro de talla agrupado: Caballero · Dama · American Eagle */
+.filters__sizes {
+  display: grid;
+  gap: 0.6rem;
+  align-items: start;
+}
+.size-group {
+  display: grid;
+  gap: 0.3rem;
+  min-width: 0;
+}
+@media (min-width: 900px) {
+  .filters__sizes {
+    grid-template-columns: repeat(auto-fit, minmax(0, auto));
+    justify-content: start;
+    column-gap: 1.75rem;
+  }
+  .size-group .filters__size-list {
+    flex-wrap: wrap;
+  }
+}
+.filters__count {
+  flex-wrap: wrap;
+}
+
+/* Precio por confirmar */
+.is-pending {
+  color: var(--copper-text);
+}
+.card__price.is-pending,
+.feature__price.is-pending {
+  font-size: 0.8125rem;
+  letter-spacing: 0.02em;
+}
+.card__sizes {
+  font-size: 0.6875rem;
+  color: var(--muted);
+  letter-spacing: 0.04em;
+}
+.pd__price.is-pending {
+  font-size: 1.25rem;
+  display: grid;
+  gap: 0.1rem;
+}
+.pd__price-sub {
+  font-size: 0.75rem;
+  font-weight: 400;
+  color: var(--muted);
+}
+.line__total.is-pending {
+  font-size: 0.75rem;
+  color: var(--copper-text);
+}
+.order__subtotal strong.is-pending {
+  font-size: 1rem;
+  color: var(--copper-text);
+}
+.order__pending {
+  font-size: 0.6875rem;
+  color: var(--muted);
+  padding: 0 1.25rem;
+  margin-top: -0.5rem;
+  letter-spacing: 0.02em;
+}
+
+/* Escenario del detalle: botón que abre el visor, sin recortar la foto */
+.pd__stage {
+  background:
+    radial-gradient(120% 80% at 50% 0%, #fffdf8 0%, transparent 70%),
+    var(--paper-2);
+}
+.pd__stage-img {
+  display: block;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: zoom-in;
+}
+.pd__stage-img:focus-visible {
+  outline: 3px solid var(--red);
+  outline-offset: -3px;
+}
+.pd__zoom-hint {
+  position: absolute;
+  right: 0.75rem;
+  top: 0.75rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.3rem 0.55rem;
+  border-radius: 999px;
+  background: rgb(17 22 34 / 0.78);
+  color: var(--paper);
+  font-size: 0.625rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  pointer-events: none;
+}
+.pd__stage-caption {
+  font-size: 0.6875rem;
+  color: var(--muted);
+  letter-spacing: 0.02em;
+  text-align: center;
+}
+.pd__thumbs {
+  grid-template-columns: repeat(auto-fill, minmax(64px, 1fr));
+}
+.opt__note {
+  font-size: 0.8125rem;
+  color: var(--copper-text);
+}
+
+/* Tono / preferencia */
+.tone__help {
+  font-size: 0.8125rem;
+  color: var(--ink-2);
+  margin-top: -0.35rem;
+}
+.tone__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+.tone__chips .size-chip {
+  font-size: 0.8125rem;
+  min-height: 40px;
+  padding-inline: 0.75rem;
+}
+.tone__input {
+  width: 100%;
+  min-height: 46px;
+  padding: 0.6rem 0.85rem;
+  border: 1.5px solid var(--line-strong);
+  border-radius: var(--radius);
+  background: #fffdf8;
+  font-size: 1rem;
+}
+.tone__input:focus {
+  outline: none;
+  border-color: var(--ink);
+  box-shadow: 0 0 0 3px rgb(200 16 46 / 0.18);
+}
+
+/* Visor ampliado (lightbox) */
+.lightbox.dialog--modal {
+  max-width: 980px;
+}
+.lightbox__count {
+  font-size: 0.8125rem;
+  color: var(--muted);
+  text-transform: none;
+  font-family: var(--mono);
+}
+.lightbox .dialog__title {
+  font-size: 1.25rem;
+  flex-wrap: wrap;
+}
+.lightbox__body {
+  display: grid;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem 1rem;
+}
+.lightbox__viewport {
+  position: relative;
+  height: min(72svh, 900px);
+  overflow: hidden;
+  border-radius: 6px;
+  background: var(--paper-2);
+}
+.lightbox__viewport.is-zoomed {
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.lightbox__viewport:focus-visible {
+  outline: 3px solid var(--red);
+  outline-offset: -3px;
+}
+.lightbox__frame {
+  width: 100%;
+  height: 100%;
+}
+.lightbox__img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  cursor: zoom-in;
+}
+.lightbox__viewport.is-zoomed .lightbox__frame {
+  width: 200%;
+  height: 200%;
+}
+.lightbox__viewport.is-zoomed .lightbox__img {
+  cursor: zoom-out;
+}
+.lightbox__bar {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.75rem;
+}
+.lightbox__hint {
+  text-align: center;
+}
+
+/* --- Ajustes tras la revisión visual ------------------------------------ */
+
+/* La imagen alterna de la tarjeta solo aparece al pasar el cursor/enfocar
+   (.smart-img.is-loaded tenía la misma especificidad y la mostraba siempre). */
+.card__media .card__img--alt.smart-img {
+  opacity: 0;
+}
+@media (hover: hover) {
+  .card__hit:hover .card__img--alt.smart-img.is-loaded {
+    opacity: 1;
+  }
+}
+.card__hit:focus-visible .card__img--alt.smart-img.is-loaded {
+  opacity: 1;
+}
+/* Insignias apiladas a la derecha para que no se encimen en celular */
+.card__media .card__demo {
+  left: auto;
+  right: 0.6rem;
+  top: 2.15rem;
+  font-size: 0.5625rem;
+}
+.card__media .card__demo:first-of-type:last-child {
+  top: 0.6rem;
+}
+
+/* Insignia de vista previa arriba: no tapa la etiqueta de talla inferior */
+.pd__demo {
+  top: 0.75rem;
+  bottom: auto;
+}
+.order__pending {
+  padding: 0;
+}
+
+/* Filtros: etiqueta del grupo en línea y tallas en una tira deslizable */
+.size-group {
+  grid-template-columns: 6.25rem minmax(0, 1fr);
+  align-items: center;
+  gap: 0.5rem;
+}
+.size-group .filters__label {
+  font-size: 0.625rem;
+  line-height: 1.3;
+}
+.size-group .size-chip {
+  min-height: 34px;
+}
+@media (max-width: 899px) {
+  /* En celular la barra completa ya no es fija: con tres grupos de tallas
+     taparía media pantalla. */
+  .filters {
+    position: static;
+  }
+}
+@media (min-width: 900px) {
+  .filters {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      'cats count'
+      'sizes sizes';
+    row-gap: 0.6rem;
+  }
+  .filters__cats {
+    grid-area: cats;
+  }
+  .filters__count {
+    grid-area: count;
+  }
+  .filters__sizes {
+    grid-area: sizes;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 2rem;
+  }
+  .size-group {
+    grid-template-columns: auto auto;
+  }
+  .size-group .filters__label {
+    max-width: 7rem;
+  }
+  .size-group .filters__size-list {
+    flex-wrap: nowrap;
+  }
 }

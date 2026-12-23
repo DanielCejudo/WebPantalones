@@ -4,17 +4,13 @@ import type { KeyboardEvent } from 'react'
 import { ArrowRight } from 'lucide-react'
 import { BAND_H, CX, WAIST_Y, pantGeometry } from '../art/geometry.ts'
 import { fitGuide, lengthGuide, pantShapes, scoreLabels } from '../config/fits.ts'
-import type { CategoryId, FitId } from '../domain/index.ts'
+import type { FitId } from '../domain/index.ts'
 
-const fitToCategory: Partial<Record<FitId, CategoryId>> = {
-  straight: 'rectos',
-  slim: 'slim',
-  relaxed: 'holgados',
-  loose: 'holgados',
-}
+/** Cortes de caballero Levi's que se venden en largo 30/32. */
+const CABALLERO_LEVIS: FitId[] = ['recto-botones', 'recto-cierre', 'slim-stretch', 'bootcut']
 
 function shapeOf(id: FitId) {
-  return pantShapes[id === 'top' ? 'straight' : id]
+  return pantShapes[id]
 }
 
 /** Silueta vectorial; la forma se transforma (morph) al cambiar de corte. */
@@ -61,11 +57,11 @@ export function FitSilhouette({ fit, ghost, small }: { fit: FitId; ghost?: FitId
 }
 
 interface Props {
-  onShowFit: (category: CategoryId) => void
+  onShowFit: (fit: FitId) => void
 }
 
 export function FitGuide({ onShowFit }: Props) {
-  const [active, setActive] = useState<FitId>('straight')
+  const [active, setActive] = useState<FitId>('recto-botones')
   const tabsRef = useRef<Array<HTMLButtonElement | null>>([])
   const entry = fitGuide.find((f) => f.id === active) ?? fitGuide[0]
   const index = fitGuide.indexOf(entry)
@@ -91,7 +87,7 @@ export function FitGuide({ onShowFit }: Props) {
           Encuentra tu <em>caída</em>
         </h2>
         <p className="section__lede">
-          Compara tiro, muslo y abertura de bajo. La silueta punteada es el 501® de referencia.
+          Los cortes reales de la colección. Compara tiro, holgura y abertura de bajo; la silueta punteada es el 501 de referencia (ilustrativa).
         </p>
       </div>
 
@@ -125,9 +121,9 @@ export function FitGuide({ onShowFit }: Props) {
 
       <div className="fits__panel" role="tabpanel" id="fit-panel" aria-labelledby={`fit-tab-${active}`} tabIndex={0}>
         <div className="fits__visual">
-          <FitSilhouette fit={active} ghost="straight" />
+          <FitSilhouette fit={active} ghost="recto-botones" />
           <span className="fits__visual-code display" aria-hidden="true">
-            {entry.modelCode.replace(/[®™]/g, '')}
+            {entry.modelCode.split(' · ')[0]}
           </span>
         </div>
         <AnimatePresence mode="wait" initial={false}>
@@ -152,14 +148,12 @@ export function FitGuide({ onShowFit }: Props) {
                 <dd>{entry.rise}</dd>
               </div>
               <div>
-                <dt>Silueta</dt>
-                <dd>{entry.silhouette}</dd>
+                <dt>Detalle</dt>
+                <dd>{entry.detail}</dd>
               </div>
               <div>
-                <dt>Muslo / Bajo</dt>
-                <dd className="mono">
-                  {entry.thigh} · {entry.hem}
-                </dd>
+                <dt>En el catálogo</dt>
+                <dd className="mono">“{entry.catalogText}”</dd>
               </div>
             </dl>
             <ul className="score-list" aria-label="Comparativa">
@@ -184,20 +178,20 @@ export function FitGuide({ onShowFit }: Props) {
               <span className="tip__label mono">Consejo de talla</span>
               {entry.sizeTip}
             </p>
-            <p className="fits__length mono">
-              Largo sugerido: {lengthGuide.map((l) => `${l.height} → ${l.length}`).join(' · ')}
-            </p>
-            {fitToCategory[entry.id] && (
-              <motion.button
-                type="button"
-                className="btn btn--ink"
-                whileHover={{ x: 4 }}
-                whileTap={{ scale: 0.96 }}
-                onClick={() => onShowFit(fitToCategory[entry.id]!)}
-              >
-                Ver modelos de este corte <ArrowRight size={18} aria-hidden="true" />
-              </motion.button>
+            {CABALLERO_LEVIS.includes(entry.id) && (
+              <p className="fits__length mono">
+                Largo sugerido: {lengthGuide.map((l) => `${l.height} → ${l.length}`).join(' · ')}
+              </p>
             )}
+            <motion.button
+              type="button"
+              className="btn btn--ink"
+              whileHover={{ x: 4 }}
+              whileTap={{ scale: 0.96 }}
+              onClick={() => onShowFit(entry.id)}
+            >
+              Ver modelos de este corte <ArrowRight size={18} aria-hidden="true" />
+            </motion.button>
           </motion.div>
         </AnimatePresence>
       </div>

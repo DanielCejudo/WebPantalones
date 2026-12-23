@@ -2,13 +2,15 @@ import { AnimatePresence, motion } from 'motion/react'
 import { useEffect, useId, useRef, useState } from 'react'
 import type { FormEvent } from 'react'
 import { Info, MessageCircle, Minus, Plus, Trash2 } from 'lucide-react'
-import { products } from '../config/catalog.ts'
 import { deliveryModes, localZones, pickupPoints } from '../config/store.ts'
 import {
   EMPTY_CHECKOUT,
   MAX_QTY_PER_LINE,
   NOTES_MAX,
+  PRICE_PENDING,
+  TOTAL_PENDING,
   formatMXN,
+  formatPrice,
   loadCheckout,
   requiresLocation,
   saveCheckout,
@@ -26,12 +28,6 @@ interface Props {
   onClose: () => void
   order: OrderApi
   onSubmit: (checkout: CheckoutData) => void
-}
-
-const imageFor = (productId: string, sku: string) => {
-  const p = products.find((x) => x.id === productId)
-  const v = p?.variants.find((x) => x.sku === sku)
-  return p?.washes.find((w) => w.id === v?.washId)?.images.front ?? ''
 }
 
 export function OrderDrawer({ open, onClose, order, onSubmit }: Props) {
@@ -99,7 +95,7 @@ function OrderContent({ order, onSubmit, onClose }: Omit<Props, 'open'>) {
     return (
       <div className="order__empty">
         <p className="display order__empty-title">Aún no hay prendas</p>
-        <p>Elige un modelo, lavado y talla en el catálogo y agrégalo aquí.</p>
+        <p>Elige un modelo y tu talla en el catálogo y agrégalo aquí.</p>
         <a className="btn btn--ink" href="#catalogo" onClick={onClose}>
           Ir al catálogo
         </a>
@@ -113,7 +109,7 @@ function OrderContent({ order, onSubmit, onClose }: Omit<Props, 'open'>) {
         <AnimatePresence initial={false}>
           {order.lines.map((l) => (
             <motion.li
-              key={l.sku}
+              key={l.key}
               className="line"
               layout
               initial={{ opacity: 0, height: 0 }}
@@ -122,27 +118,35 @@ function OrderContent({ order, onSubmit, onClose }: Omit<Props, 'open'>) {
             >
               <div className="line__inner">
                 <div className="line__img">
-                  <SmartImage src={imageFor(l.productId, l.sku)} alt="" />
+                  <SmartImage src={l.image} alt="" />
                 </div>
                 <div className="line__info">
                   <p className="line__name">
-                    <span className="mono">{l.modelCode}</span> {l.name}
-                    {l.isDemo && <span className="demo-badge">Demo</span>}
+                    <span className="mono">
+                      {l.brand} {l.modelCode}
+                    </span>{' '}
+                    {l.name}
                   </p>
                   <p className="line__meta">
-                    {l.fitLabel} · {l.washName} · <strong className="mono">{l.sizeLabel}</strong>
+                    {l.fitLabel} · Talla <strong className="mono">{l.sizeLabel}</strong>
+                    {l.tone && (
+                      <>
+                        {' '}
+                        · Tono: <strong>{l.tone}</strong>
+                      </>
+                    )}
                   </p>
                   <p className="line__sku mono">{l.sku}</p>
                   <div className="line__row">
-                    <div className="stepper stepper--sm" role="group" aria-label={`Cantidad de ${l.modelCode} ${l.name} ${l.sizeLabel}`}>
-                      <motion.button type="button" whileTap={{ scale: 0.85 }} onClick={() => order.dec(l.sku)} aria-label={l.qty === 1 ? 'Quitar prenda' : 'Restar una'}>
+                    <div className="stepper stepper--sm" role="group" aria-label={`Cantidad de ${l.modelCode} ${l.name} ${l.sizeLabel}${l.tone ? ` ${l.tone}` : ''}`}>
+                      <motion.button type="button" whileTap={{ scale: 0.85 }} onClick={() => order.dec(l.key)} aria-label={l.qty === 1 ? 'Quitar prenda' : 'Restar una'}>
                         <Minus size={14} aria-hidden="true" />
                       </motion.button>
                       <output className="mono">{l.qty}</output>
                       <motion.button
                         type="button"
                         whileTap={{ scale: 0.85 }}
-                        onClick={() => order.inc(l.sku)}
+                        onClick={() => order.inc(l.key)}
                         aria-label="Sumar una"
                         disabled={l.qty >= MAX_QTY_PER_LINE}
                       >
@@ -150,16 +154,22 @@ function OrderContent({ order, onSubmit, onClose }: Omit<Props, 'open'>) {
                       </motion.button>
                     </div>
                     <div className="line__prices mono">
-                      <span className="line__unit">{formatMXN(l.unitPrice)} c/u</span>
-                      <span className="line__total">{formatMXN(l.lineTotal)}</span>
+                      {l.unitPrice === null ? (
+                        <span className="line__total is-pending">{PRICE_PENDING}</span>
+                      ) : (
+                        <>
+                          <span className="line__unit">{formatPrice(l.unitPrice)} c/u</span>
+                          <span className="line__total">{formatMXN(l.lineTotal ?? 0)}</span>
+                        </>
+                      )}
                     </div>
                   </div>
                 </div>
                 <motion.button
                   type="button"
                   className="icon-btn line__remove"
-                  onClick={() => order.remove(l.sku)}
-                  aria-label={`Eliminar ${l.modelCode} ${l.name} ${l.sizeLabel}`}
+                  onClick={() => order.remove(l.key)}
+                  aria-label={`Eliminar ${l.modelCode} ${l.name} ${l.sizeLabel}${l.tone ? ` ${l.tone}` : ''}`}
                   whileTap={{ scale: 0.85 }}
                 >
                   <Trash2 size={16} aria-hidden="true" />
@@ -172,10 +182,22 @@ function OrderContent({ order, onSubmit, onClose }: Omit<Props, 'open'>) {
 
       <div className="order__subtotal">
         <span>Subtotal de productos</span>
-        <motion.strong key={order.subtotal} className="mono" initial={{ opacity: 0.4 }} animate={{ opacity: 1 }}>
-          {formatMXN(order.subtotal)}
+        <motion.strong
+          key={`${order.totals.pricedAmount}-${order.totals.pendingPieces}`}
+          className={`mono ${order.totals.complete ? '' : 'is-pending'}`}
+          initial={{ opacity: 0.4 }}
+          animate={{ opacity: 1 }}
+        >
+          {order.totals.complete ? formatMXN(order.totals.pricedAmount) : TOTAL_PENDING}
         </motion.strong>
       </div>
+      {!order.totals.complete && (
+        <p className="order__pending mono">
+          {order.totals.pricedAmount > 0
+            ? `${formatMXN(order.totals.pricedAmount)} de piezas con precio · ${order.totals.pendingPieces} con precio por confirmar`
+            : 'Los precios de esta colección se confirman en el chat de WhatsApp.'}
+        </p>
+      )}
       <div className="order__clear">
         {confirmClear ? (
           <>
@@ -337,7 +359,7 @@ function OrderContent({ order, onSubmit, onClose }: Omit<Props, 'open'>) {
             data-field="notes"
             rows={3}
             maxLength={NOTES_MAX + 50}
-            placeholder="Ej. Mido 1.80 m, ¿me recomiendan L34? Duda sobre el ajuste en cintura."
+            placeholder="Ej. Mido 1.68 m, ¿me recomiendan largo 30 o 32? Duda sobre el ajuste en cintura."
             value={data.notes}
             onChange={(e) => update('notes', e.target.value)}
             aria-invalid={!!errors.notes}
@@ -352,7 +374,7 @@ function OrderContent({ order, onSubmit, onClose }: Omit<Props, 'open'>) {
         <p className="notice" id={`${uid}-notice`}>
           <Info size={16} aria-hidden="true" />
           <span>
-            La <strong>disponibilidad exacta de talla</strong> y el <strong>costo de envío</strong> se confirman directamente en el chat
+            El <strong>precio</strong>, la <strong>disponibilidad de talla y tono</strong> y el <strong>costo de envío</strong> se confirman directamente en el chat
             de WhatsApp. Tu pedido seguirá guardado aquí.
           </span>
         </p>
